@@ -37,33 +37,6 @@ pip install -r requirements.txt
 # Download dataset (see data/README.md)
 ```
 
-## 💻 Usage
-
-```python
-import pandas as pd
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics.pairwise import cosine_similarity
-
-# Load data
-df = pd.read_csv("data/dataset.csv")
-
-# Define features
-features = ['danceability', 'energy', 'loudness', 'speechiness', 
-            'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']
-
-# Scale features
-scaler = StandardScaler()
-scaled_features = scaler.fit_transform(df[features])
-
-# Calculate similarity
-similarity_matrix = cosine_similarity(scaled_features)
-
-# Get recommendations
-def recommend(song_index, n=10):
-    similar_indices = similarity_matrix[song_index].argsort()[-n-1:-1][::-1]
-    return df.iloc[similar_indices][['track_name', 'artists']]
-```
-
 ## 🔧 How It Works
 
 1. **Feature Selection**: Select 9 audio features
